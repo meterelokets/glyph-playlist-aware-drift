@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/glyphmusic/plugins/main/schema/glyph-plugin.schema.json",
+  "schema": 2,
+  "id": "playlist-aware-drift",
+  "name": "Playlist-aware Drift",
+  "version": "1.0.0",
+  "author": "Community",
+  "description": "Extends matching playlists with related title or artist matches, then hands back to Glyph's normal playback.",
+  "license": "MIT",
+  "min_app": "0.21.5",
+  "kind": "extension",
+  "main": "main.js",
+  "permissions": [
+    "playback",
+    "library",
+    "search"
+  ],
+  "settings": [
+    {
+      "id": "behavior",
+      "page": "own",
+      "title": "Playlist-aware Drift",
+      "items": [
+        {
+          "id": "enabled",
+          "type": "toggle",
+          "label": "Automatically extend matching playlists",
+          "desc": "Only activates when every track matches the playlist name in its title or artist credit.",
+          "default": true
+        },
+        {
+          "id": "batches",
+          "type": "slider",
+          "label": "Maximum extension batches",
+          "desc": "Each batch adds up to three tracks. Native playback takes over afterwards.",
+          "default": 3,
+          "min": 1,
+          "max": 8,
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "stop-session",
+      "label": "Stop playlist-aware Drift for this session"
+    }
+  ]
+}
